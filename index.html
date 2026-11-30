@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Revisit with Evidence: Agentic Video Generation with Spatial Memory. Evidence-guided planning, spatial memory, and verified scene updates for consistent camera-controlled video generation.">
+  <meta name="theme-color" content="#93243a">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zh-qr.github.io/revisit/">
+  <meta property="og:title" content="Revisit with Evidence">
+  <meta property="og:description" content="Agentic Video Generation with Spatial Memory">
+  <meta property="og:image" content="https://zh-qr.github.io/revisit/assets/figures/teaser.jpg">
+  <meta property="og:image:alt" content="Revisit with Evidence: evidence-guided revisiting under occlusion.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Revisit with Evidence: Agentic Video Generation with Spatial Memory">
+  <meta name="citation_author" content="Qirui Zhong">
+  <meta name="citation_author" content="Juncheng Wang">
+  <meta name="citation_author" content="Shujun Wang">
+  <meta name="citation_author" content="Cheng Xue">
+  <meta name="citation_arxiv_id" content="2611.37026">
+  <title>Revisit with Evidence · Agentic Video Generation with Spatial Memory</title>
+  <link rel="canonical" href="https://zh-qr.github.io/revisit/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </svg>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top" aria-label="Revisit with Evidence home">
+        <span data-config="shortName">Revisit with Evidence</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-menu"/></svg></button>
+      <nav class="nav-links" id="navigation" aria-label="Main navigation">
+        <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#experiments">Experiments</a><a href="#open-domain">Open domain</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div id="top" class="hero wrap">
+      <h1 data-config="name">Revisit with Evidence</h1>
+      <p class="subtitle" data-config="subtitle">Agentic Video Generation with Spatial Memory</p>
+      <p class="venue" id="venue" hidden></p>
+      <div class="authors" id="authors"><span>Qirui Zhong<sup>1</sup></span><span>Juncheng Wang<sup>2</sup></span><span>Shujun Wang<sup>2</sup></span><span>Cheng Xue<sup>1,†</sup></span></div><div class="affiliations" id="affiliations"><span><sup>1 </sup>Southeast University</span><span><sup>2 </sup>Hong Kong Polytechnic University</span></div><p class="author-note" id="author-note">† Corresponding author</p>
+      <div class="resource-links">
+        <a class="pill primary" data-link="paper" href="https://arxiv.org/abs/2611.37026" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-paper"/></svg>Paper</a>
+        <a class="pill" data-link="video" href="#video"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-play"/></svg>Video</a>
+      </div>
+      <figure class="teaser">
+        <button class="image-button" data-lightbox="assets/figures/teaser.jpg" data-title="Evidence-guided revisiting under occlusion" aria-label="Enlarge teaser figure">
+          <img src="assets/figures/teaser.jpg" alt="Teaser: an occluded architectural passage, retrieved historical images, a 3D scene with camera paths, and verification rejecting a proposed scene revision." fetchpriority="high" width="2600" height="1207" decoding="async">
+          <span class="zoom-label"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-zoom"/></svg>Enlarge</span>
+        </button>
+        <figcaption><strong>Evidence-guided revisiting under occlusion.</strong> Historical appearance and spatial structure guide generation through occlusion. Before a scene revision affects future views, verification checks it against real historical evidence and rolls back rejected proposals.</figcaption>
+      </figure>
+    </div>
+
+    <section class="block" id="abstract">
+      <div class="wrap narrow">
+        <div class="section-top center"><h2>Abstract</h2></div>
+        <p class="abstract-text">Camera-controlled video generation should preserve scenes across revisits despite incomplete historical evidence. We introduce <strong>Revisit-with-Evidence</strong>, an agentic framework that learns to coordinate visual Memory and Geometry tools around a frozen video backbone. An evidence-conditioned planner selects historical references, conditioning strengths, and tool calls using observation support and tool feedback. After imitation initialization, trajectory-level reinforcement learning on real generation rollouts optimizes video quality, task completion, and execution cost; checkpoints enable continued training from additional real interactions. Immutable observations remain distinct from scene estimates and generated hypotheses. A fixed verifier checks revisions against current and fixed initial references, returning feedback for replanning and rollback. Across 160 DL3DV development captures, the trained RL agent reduces LPIPS from 0.3403 to 0.3336 and improves the VBench six-dimension quality subscore by 2.84 points over Fixed-tool Top4 using the same conditioning modules.</p>
+      </div>
+    </section>
+
+    <section class="block band" id="video">
+      <div class="wrap">
+        <div class="section-top center"><h2>Video</h2></div>
+        <div class="reel-frame">
+          <video id="main-video" controls playsinline preload="none" poster="assets/posters/revisit.jpg" width="1920" height="1080" aria-label="Revisit with Evidence project video">
+            <source src="assets/videos/revisit-web.mp4" type="video/mp4">
+          </video>
+          <button class="reel-play" id="reel-play" type="button" hidden aria-label="Play project video"><span class="play-disc"><svg aria-hidden="true" focusable="false" class="icon solid"><use href="#i-play"/></svg></span><span>Play video</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="method">
+      <div class="wrap">
+        <div class="section-top"><h2>Method Overview</h2><p>A learned planner coordinates historical appearance, estimated geometry, and tool feedback around a frozen camera-conditioned video backbone.</p></div>
+        <figure>
+          <div class="figure-frame"><button class="image-button" data-lightbox="assets/figures/overview.jpg" data-title="Framework overview" aria-label="Enlarge method overview"><img src="assets/figures/overview.jpg" loading="lazy" alt="Framework overview showing scene state, an agentic controller, Geometry and Memory conditioning, SCoPE camera encoding, a frozen video generator, and scene verification." width="2600" height="1086" decoding="async"><span class="zoom-label"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-zoom"/></svg>Enlarge</span></button></div>
+          <figcaption><strong>The full framework.</strong> The planner selects complementary references, adjusts Memory and Geometry gains, and schedules tools. SceneGuard checks proposed revisions against both the current state and a fixed initial reference before commitment.</figcaption>
+        </figure>
+        <div class="method-points">
+          <article class="method-point"><h3>Evidence selection.</h3><p>Historical views contribute appearance and observed support. The planner chooses up to four references using coverage, source quality, and regional conflicts.</p></article>
+          <article class="method-point"><h3>Policy learning.</h3><p>Imitation initializes a compact planner. Trajectory-level reinforcement learning balances video fidelity, temporal consistency, task completion, and execution cost.</p></article>
+          <article class="method-point"><h3>Scene verification.</h3><p>Depth error, color error, and coverage are checked globally and within affected regions. Rejected proposals roll back, and their feedback informs the next decision.</p></article>
+        </div>
+        <div class="detail-figure">
+          <div><h3>Observations, Estimates &amp; Predictions</h3><p>Real RGB observations remain immutable. Estimated surfaces retain their observation links, while generated images and reconstructed hypotheses keep their predicted provenance. Accepting a video does not automatically commit its geometry.</p><div class="provenance-tags" aria-label="Separate evidence roles"><span>OBSERVED</span><span>ESTIMATED</span><span>PREDICTED</span></div></div>
+          <figure><button class="image-button" data-lightbox="assets/figures/controller.jpg" data-title="Agent generation example" aria-label="Enlarge agent generation example"><img src="assets/figures/controller.jpg" loading="lazy" alt="Yellow-chair example showing requested and historical cameras, geometry rendering, a visibility mask, selected historical views, and conditioning gains." width="2600" height="1814" decoding="async"><span class="zoom-label"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-zoom"/></svg>Enlarge</span></button><figcaption>Selected historical views supply appearance; the scene rendering and visibility mask provide spatial conditioning.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="block" id="experiments">
+      <div class="wrap">
+        <div class="section-top"><h2>Experiments</h2><p>The trained RL planner improves reference fidelity and the six-dimension VBench quality subscore over fixed tool use.</p></div>
+        <p class="experiment-summary">Evaluation on <strong>160 DL3DV development captures</strong>, with three seeds and three segments per capture. Relative to Fixed-tool Top4, the full RL agent reduces LPIPS by <strong>0.0067</strong> and improves VB-6 by <strong>2.84 points</strong>.</p>
+        <div class="table-container" tabindex="0" role="region" aria-label="Main results table; scroll horizontally on small screens">
+          <table><caption>System comparison on 160 DL3DV development captures</caption><thead><tr><th scope="col">Method</th><th scope="col">Camera input</th><th scope="col">LPIPS ↓</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">VB-6 ↑</th></tr></thead><tbody>
+            <tr><th scope="row">VMem (native)</th><td>Yes</td><td>0.6997</td><td>11.098</td><td>0.5218</td><td>65.37</td></tr>
+            <tr><th scope="row">VMem (history-4)</th><td>Yes</td><td>0.6433</td><td>10.772</td><td>0.4972</td><td>68.73</td></tr>
+            <tr><th scope="row">SpMem (adapted)</th><td>Yes</td><td>0.7029</td><td>11.493</td><td>0.5516</td><td>66.55</td></tr>
+            <tr><th scope="row">StoryMem</th><td>No</td><td>0.6407</td><td>10.904</td><td>0.4840</td><td>75.15</td></tr>
+            <tr><th scope="row">WorldMem (diagnostic)</th><td>No</td><td>0.7886</td><td>7.843</td><td>0.3358</td><td>68.74</td></tr>
+            <tr class="reference-row"><th scope="row">Fixed-tool Top4</th><td>Yes</td><td>0.3403</td><td>15.810</td><td>0.6306</td><td>75.84</td></tr>
+            <tr class="highlight-row"><th scope="row">Ours (full RL agent)</th><td>Yes</td><td>0.3336</td><td>15.987</td><td>0.6318</td><td>78.68</td></tr>
+          </tbody></table>
+        </div>
+        <p class="table-note"><strong>Protocol.</strong> Three seeds × three segments per capture; 1,440 accepted clips per method. Scores are averaged within each capture, then equally across captures. Reference metrics use a common field of view and exclude the initial frame. VB-6 is a weighted six-dimension quality subscore on a 0–100 scale.</p>
+        <p class="table-note"><strong>Comparison scope.</strong> The full agent permits at most two candidates per segment; Fixed-tool uses one. Native model settings and compute budgets differ across external methods. SpMem uses camera and sequence-length adaptations; WorldMem is a cross-domain diagnostic with native Minecraft no-op actions.</p>
+        <details class="disclosure table-toggle"><summary>View the six individual VBench dimensions</summary><div class="table-container dimension-table" tabindex="0" role="region" aria-label="VBench dimension scores"><table><caption>Six VBench quality dimensions, 0–100</caption><thead><tr><th scope="col">Method</th><th scope="col">Subject<br>consistency</th><th scope="col">Background<br>consistency</th><th scope="col">Aesthetic<br>quality</th><th scope="col">Imaging<br>quality</th><th scope="col">Motion<br>smoothness</th><th scope="col">Dynamic<br>degree</th></tr></thead><tbody>
+          <tr><th scope="row">VMem (native)</th><td>68.56</td><td>85.40</td><td>37.28</td><td>51.04</td><td>93.29</td><td>100.00</td></tr>
+          <tr><th scope="row">VMem (history-4)</th><td>74.42</td><td>86.93</td><td>48.68</td><td>51.41</td><td>92.64</td><td>100.00</td></tr>
+          <tr><th scope="row">SpMem (adapted)</th><td>77.10</td><td>88.34</td><td>36.38</td><td>36.40</td><td>97.45</td><td>87.50</td></tr>
+          <tr><th scope="row">StoryMem</th><td>86.10</td><td>91.08</td><td>50.08</td><td>54.83</td><td>96.50</td><td>95.83</td></tr>
+          <tr><th scope="row">WorldMem (diagnostic)</th><td>80.20</td><td>91.67</td><td>30.11</td><td>45.80</td><td>97.79</td><td>86.67</td></tr>
+          <tr class="reference-row"><th scope="row">Fixed-tool Top4</th><td>86.52</td><td>90.82</td><td>51.81</td><td>55.06</td><td>96.39</td><td>100.00</td></tr>
+          <tr class="highlight-row"><th scope="row">Ours (full RL agent)</th><td>88.15</td><td>91.91</td><td>52.03</td><td>60.92</td><td>98.18</td><td>100.00</td></tr>
+        </tbody></table></div></details>
+        <div class="ablation-grid">
+          <article><h3>Memory–Geometry Ablation</h3><p class="scope">12 development captures · Separate reconstruction protocol</p><div class="table-container" tabindex="0" role="region" aria-label="Memory and Geometry ablation"><table><caption>Conditioning module ablation</caption><thead><tr><th scope="col">Conditioning</th><th scope="col">LPIPS ↓</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">VB-6 ↑</th></tr></thead><tbody><tr><th scope="row">Neither</th><td>0.5213</td><td>12.054</td><td>0.5295</td><td>75.64</td></tr><tr><th scope="row">Memory</th><td>0.4677</td><td>12.702</td><td>0.5387</td><td>75.31</td></tr><tr><th scope="row">Geometry</th><td>0.3768</td><td>15.416</td><td>0.6074</td><td>75.69</td></tr><tr class="highlight-row"><th scope="row">Memory + Geometry</th><td>0.2680</td><td>16.505</td><td>0.6349</td><td>75.92</td></tr></tbody></table></div><p class="table-note">Historical appearance complements spatially aligned geometry. Weights stay frozen; Geometry gain is 1 when enabled.</p></article>
+          <article><h3>Controller Ablation</h3><p class="scope">12 development captures · Three paired seeds · K = 1</p><div class="table-container" tabindex="0" role="region" aria-label="RL controller ablation"><table><caption>Controller ablation under one candidate per segment</caption><thead><tr><th scope="col">Controller</th><th scope="col">LPIPS ↓</th><th scope="col">VB-6 ↑</th></tr></thead><tbody><tr><th scope="row">Fixed Top4</th><td>0.4270</td><td>75.25</td></tr><tr><th scope="row">w/o retrieval</th><td>0.4120</td><td>76.42</td></tr><tr><th scope="row">w/o gain control</th><td>0.3801</td><td>76.91</td></tr><tr><th scope="row">w/o extra query</th><td>0.3828</td><td>77.46</td></tr><tr><th scope="row">w/o scene update</th><td>0.3852</td><td>77.08</td></tr><tr class="highlight-row"><th scope="row">Full (K = 1)</th><td>0.3548</td><td>78.28</td></tr></tbody></table></div><p class="table-note">Full control reduces LPIPS by 16.91% and improves VB-6 by 3.03 points over Fixed Top4 with the same one-candidate budget.</p></article>
+        </div>
+        <aside class="learning-note"><h3>Continued Policy Training</h3><p>Restoring the policy, fixed reference, and optimizer enables additional training rollouts. In the single-segment continuation study, training trajectories increased from 4 to 6 and reward updates from 4 to 8. The generator, plugins, and verifier stayed frozen.</p><details><summary>See the planner study and its evaluation videos</summary><p>A separate frozen-policy evaluation compares the rule controller with the planner after the initial reward-training round (seed 72027). LPIPS is 0.2920 and 0.2458, respectively. Imitation and the initial RL planner produce the same evaluated output in this run. The later continuation check records parameter updates but no change in the paired evaluation video; it does not establish additional visual-quality gains.</p><div class="comparison-grid"><figure class="video-cell"><figcaption class="video-cell-label">Rule controller</figcaption><video src="assets/videos/planner-rule.mp4" poster="assets/posters/planner-rule.jpg" controls playsinline muted preload="none" aria-label="Rule controller in the single-segment planner study"></video></figure><figure class="video-cell ours"><figcaption class="video-cell-label">Planner after initial reward training</figcaption><video src="assets/videos/planner-rl.mp4" poster="assets/posters/planner-rl.jpg" controls playsinline muted preload="none" aria-label="Learned planner in the single-segment study"></video></figure></div></details></aside>
+      </div>
+    </section>
+
+    <section class="block band" id="open-domain">
+      <div class="wrap">
+        <div class="section-top"><h2>Open-domain Results</h2><p>Single-image demonstrations across realistic, voxel, and cel-shaded game worlds, with fixed model weights and no game-specific training.</p></div>
+        <article class="game-row" id="game-sekiro" aria-labelledby="game-sekiro-title">
+          <div class="game-heading"><h3 id="game-sekiro-title">Sekiro</h3>
+          <div class="player-toolbar" data-controls="game-sekiro"><button class="pill small" data-action="play" type="button" aria-label="Play Sekiro comparison"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-play"/></svg><span>Play comparison</span></button><button class="pill small" data-action="reset" type="button" aria-label="Reset Sekiro comparison">Reset</button><input class="timeline" type="range" min="0" max="1000" value="0" aria-label="Scrub Sekiro comparison videos"><span class="time" aria-hidden="true">0%</span></div>
+          </div>
+          <div class="comparison-grid games-grid" data-player-group="game-sekiro">
+            <figure class="video-cell"><figcaption class="video-cell-label">Generated exploration</figcaption><video src="assets/videos/sekiro-explore.mp4" poster="assets/posters/sekiro-explore.jpg" controls playsinline muted preload="none" aria-label="Sekiro: Generated exploration"></video></figure>
+            <figure class="video-cell ours"><figcaption class="video-cell-label">Evidence-guided return</figcaption><video src="assets/videos/sekiro-return.mp4" poster="assets/posters/sekiro-return.jpg" controls playsinline muted preload="none" aria-label="Sekiro: Evidence-guided return"></video></figure>
+            <figure class="video-cell"><figcaption class="video-cell-label">Fixed tool</figcaption><video src="assets/videos/sekiro-camera.mp4" poster="assets/posters/sekiro-camera.jpg" controls playsinline muted preload="none" aria-label="Sekiro: Fixed tool"></video></figure>
+          </div>
+          <p class="player-status" data-status="game-sekiro" role="status"></p>
+        </article>
+        <article class="game-row" id="game-minecraft" aria-labelledby="game-minecraft-title">
+          <div class="game-heading"><h3 id="game-minecraft-title">Minecraft</h3>
+          <div class="player-toolbar" data-controls="game-minecraft"><button class="pill small" data-action="play" type="button" aria-label="Play Minecraft comparison"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-play"/></svg><span>Play comparison</span></button><button class="pill small" data-action="reset" type="button" aria-label="Reset Minecraft comparison">Reset</button><input class="timeline" type="range" min="0" max="1000" value="0" aria-label="Scrub Minecraft comparison videos"><span class="time" aria-hidden="true">0%</span></div>
+          </div>
+          <div class="comparison-grid games-grid" data-player-group="game-minecraft">
+            <figure class="video-cell"><figcaption class="video-cell-label">Generated exploration</figcaption><video src="assets/videos/minecraft-explore.mp4" poster="assets/posters/minecraft-explore.jpg" controls playsinline muted preload="none" aria-label="Minecraft: Generated exploration"></video></figure>
+            <figure class="video-cell ours"><figcaption class="video-cell-label">Evidence-guided return</figcaption><video src="assets/videos/minecraft-return.mp4" poster="assets/posters/minecraft-return.jpg" controls playsinline muted preload="none" aria-label="Minecraft: Evidence-guided return"></video></figure>
+            <figure class="video-cell"><figcaption class="video-cell-label">Fixed tool</figcaption><video src="assets/videos/minecraft-camera.mp4" poster="assets/posters/minecraft-camera.jpg" controls playsinline muted preload="none" aria-label="Minecraft: Fixed tool"></video></figure>
+          </div>
+          <p class="player-status" data-status="game-minecraft" role="status"></p>
+        </article>
+        <article class="game-row" id="game-zelda" aria-labelledby="game-zelda-title">
+          <div class="game-heading"><h3 id="game-zelda-title">Zelda</h3>
+          <div class="player-toolbar" data-controls="game-zelda"><button class="pill small" data-action="play" type="button" aria-label="Play Zelda comparison"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-play"/></svg><span>Play comparison</span></button><button class="pill small" data-action="reset" type="button" aria-label="Reset Zelda comparison">Reset</button><input class="timeline" type="range" min="0" max="1000" value="0" aria-label="Scrub Zelda comparison videos"><span class="time" aria-hidden="true">0%</span></div>
+          </div>
+          <div class="comparison-grid games-grid" data-player-group="game-zelda">
+            <figure class="video-cell"><figcaption class="video-cell-label">Generated exploration</figcaption><video src="assets/videos/zelda-explore.mp4" poster="assets/posters/zelda-explore.jpg" controls playsinline muted preload="none" aria-label="Zelda: Generated exploration"></video></figure>
+            <figure class="video-cell ours"><figcaption class="video-cell-label">Evidence-guided return</figcaption><video src="assets/videos/zelda-return.mp4" poster="assets/posters/zelda-return.jpg" controls playsinline muted preload="none" aria-label="Zelda: Evidence-guided return"></video></figure>
+            <figure class="video-cell"><figcaption class="video-cell-label">Fixed tool</figcaption><video src="assets/videos/zelda-camera.mp4" poster="assets/posters/zelda-camera.jpg" controls playsinline muted preload="none" aria-label="Zelda: Fixed tool"></video></figure>
+          </div>
+          <p class="player-status" data-status="game-zelda" role="status"></p>
+        </article>
+        <article class="game-row" id="game-csgo" aria-labelledby="game-csgo-title">
+          <div class="game-heading"><h3 id="game-csgo-title">CS:GO</h3>
+          <div class="player-toolbar" data-controls="game-csgo"><button class="pill small" data-action="play" type="button" aria-label="Play CS:GO comparison"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-play"/></svg><span>Play comparison</span></button><button class="pill small" data-action="reset" type="button" aria-label="Reset CS:GO comparison">Reset</button><input class="timeline" type="range" min="0" max="1000" value="0" aria-label="Scrub CS:GO comparison videos"><span class="time" aria-hidden="true">0%</span></div>
+          </div>
+          <div class="comparison-grid games-grid" data-player-group="game-csgo">
+            <figure class="video-cell"><figcaption class="video-cell-label">Generated exploration</figcaption><video src="assets/videos/csgo-explore.mp4" poster="assets/posters/csgo-explore.jpg" controls playsinline muted preload="none" aria-label="CS:GO: Generated exploration"></video></figure>
+            <figure class="video-cell ours"><figcaption class="video-cell-label">Evidence-guided return</figcaption><video src="assets/videos/csgo-return.mp4" poster="assets/posters/csgo-return.jpg" controls playsinline muted preload="none" aria-label="CS:GO: Evidence-guided return"></video></figure>
+            <figure class="video-cell"><figcaption class="video-cell-label">Fixed tool</figcaption><video src="assets/videos/csgo-camera.mp4" poster="assets/posters/csgo-camera.jpg" controls playsinline muted preload="none" aria-label="CS:GO: Fixed tool"></video></figure>
+          </div>
+          <p class="player-status" data-status="game-csgo" role="status"></p>
+        </article>
+        <p class="game-protocol"><strong>How to read these videos.</strong> Starting from one screenshot, the model generates an exploration clip. Cameras are estimated from that generated sequence; the reversed estimated path then conditions a newly synthesized return. The return is generated independently. Only the initial screenshot is observed evidence; generated history remains predicted. These archived rule-controller examples use one seed per game and illustrate qualitative behavior across four visual styles. The displayed “Fixed tool” videos come from the archived camera-only variant, with Memory and Geometry disabled; they are distinct from the Fixed-tool Top4 baseline in the quantitative table. Each row can be played and scrubbed independently.</p>
+      </div>
+    </section>
+
+    </main>
+  <noscript><p class="no-js">Synchronized playback requires JavaScript. Individual video players, figures, and paper downloads remain available.</p></noscript>
+  <footer class="site-footer"><div class="wrap footer-row"><p data-config="footer">Revisit with Evidence · Research project</p><a href="#top">Back to top</a><a id="contact" href="mailto:qiruizhong@seu.edu.cn">Contact</a></div></footer>
+  <dialog class="image-dialog" id="figure-dialog" aria-labelledby="figure-title"><div class="dialog-head"><span id="figure-title">Figure</span><div class="dialog-actions"><button type="button" id="figure-zoom" aria-pressed="false">Zoom in</button><button type="button" id="figure-close" aria-label="Close enlarged figure">Close</button></div></div><div class="dialog-scroll"><img id="figure-image" alt=""></div></dialog>
+</body>
+</html>
